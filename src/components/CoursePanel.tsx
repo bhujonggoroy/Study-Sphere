@@ -40,7 +40,7 @@ export function CoursePanel({
     >
       <div className="course-panel-head">
         <NavLink
-          to={`/library#l${course.level}`}
+          to={`/library?level=${course.level}`}
           className="course-panel-back"
           onClick={onNavigate}
         >

@@ -11,7 +11,7 @@ export function TopicPage() {
   return (
     <div className="page narrow">
       <Breadcrumbs trail={[
-        { label: 'Academic Library', to: '/library' },
+        { label: 'Academic Library', to: `/library?level=${course.level}` },
         { label: course.name, to: `/course/${course.id}` },
         { label: topic.title },
       ]} />
