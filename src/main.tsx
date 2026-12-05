@@ -7,6 +7,10 @@ import './styles.css'
 // HashRouter keeps deep links working on GitHub Pages without server rewrites.
 // The single-file preview build (VITE_PREVIEW) uses MemoryRouter because it is shown inside an iframe.
 const Router = import.meta.env.VITE_PREVIEW ? MemoryRouter : HashRouter
+const ROUTER_FUTURE = {
+  v7_startTransition: true,
+  v7_relativeSplatPath: true,
+}
 
 if (
   import.meta.env.MODE === 'production' &&
@@ -23,7 +27,7 @@ if (
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <Router>
+    <Router future={ROUTER_FUTURE}>
       <App />
     </Router>
   </React.StrictMode>,
