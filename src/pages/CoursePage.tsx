@@ -9,8 +9,8 @@ export function CoursePage() {
   if (!course) return <NotFound what="course" />
   return (
     <div className="page">
-      <Breadcrumbs trail={[{ label: 'Academic Library', to: '/library' }, { label: semesterLabel(course.level, course.semester), to: '/library' }, { label: course.code }]} />
-      <PageHeading title={course.name} desc={`${course.code} · ${semesterLabel(course.level, course.semester)} · ${course.topics.length} topics`} />
+      <Breadcrumbs trail={[{ label: 'Academic Library', to: `/library?level=${course.level}` }, { label: semesterLabel(course.level, course.semester), to: `/library?level=${course.level}` }, { label: course.code }]} />
+      <PageHeading title={course.name} desc={`${course.code} · ${semesterLabel(course.level, course.semester)} · ${course.credit} credits · ${course.topics.length} topics`} />
       <ol className="topic-list">
         {course.topics.map(t => (
           <li key={t.slug}>
