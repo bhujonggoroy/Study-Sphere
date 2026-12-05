@@ -13,14 +13,11 @@ export interface Course {
   id: string // globally unique, used in URLs, e.g. "stt-101"
   code: string
   name: string
-  credit: number
-  kind: 'Theory' | 'Lab' | 'Report'
   topics: Topic[]
 }
 
 export interface Semester {
   number: number
-  credit: number
   courses: Course[]
 }
 

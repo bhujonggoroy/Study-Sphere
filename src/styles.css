@@ -102,9 +102,6 @@ textarea { min-height: 180px; resize: vertical; }
 /* Library, course, topic */
 .level { margin-bottom: 36px; }
 .level > h2 { font-size: 26px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); margin-bottom: 16px; }
-.level > h2 select { font: 700 26px var(--serif); letter-spacing: -0.01em; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 2px 8px; cursor: pointer; max-width: 100%; }
-.level > h2 select:hover { border-color: var(--ink); }
-.level > h2 option { font: 400 16px var(--sans); background: var(--surface); color: var(--ink); }
 .semesters { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
 .semester h3 { font: 600 14px var(--sans); color: var(--muted); margin-bottom: 8px; }
 .semester ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }

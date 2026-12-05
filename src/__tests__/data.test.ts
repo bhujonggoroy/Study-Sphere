@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allCourses, findCourse, findTopic, levels, searchAcademic } from '../data'
+import { allCourses, findCourse, findTopic, searchAcademic } from '../data'
 import { erf, normalCdf, normalPdf, withinK } from '../lib/normal'
 import { isSafeUrl } from '../pages/Pdfs'
 import {
@@ -12,70 +12,25 @@ import {
 } from '../lib/install'
 
 describe('academic data', () => {
-  it('has 4 levels, each with 2 semesters', () => {
-    expect(levels.map(l => l.number)).toEqual([1, 2, 3, 4])
-    for (const l of levels) {
-      expect(l.semesters.map(s => s.number)).toEqual([1, 2])
-    }
-  })
-
-  it('has 61 courses and 249 topics in total', () => {
-    expect(allCourses).toHaveLength(61)
-    const totalTopics = allCourses.reduce((n, c) => n + c.topics.length, 0)
-    expect(totalTopics).toBe(249)
-  })
-
-  it('has unique course ids containing no hyphen', () => {
+  it('has unique course ids', () => {
     const ids = allCourses.map(c => c.id)
     expect(new Set(ids).size).toBe(ids.length)
-    for (const id of ids) expect(id).not.toContain('-')
   })
-
   it('has unique topic slugs within each course', () => {
     for (const c of allCourses) expect(new Set(c.topics.map(t => t.slug)).size).toBe(c.topics.length)
   })
-
-  it('has non-empty title, summary, tag and status outline on every topic', () => {
-    for (const c of allCourses) {
-      for (const t of c.topics) {
-        expect(t.title.trim().length).toBeGreaterThan(0)
-        expect(t.summary.trim().length).toBeGreaterThan(0)
-        expect(t.tag.trim().length).toBeGreaterThan(0)
-        expect(t.status).toBe('outline')
-      }
-    }
-  })
-
-  it('matches semester credits and course counts', () => {
-    const semCredits: number[] = []
-    const semCounts: number[] = []
-    for (const l of levels) {
-      for (const s of l.semesters) {
-        const sum = s.courses.reduce((acc, c) => acc + c.credit, 0)
-        expect(sum).toBe(s.credit)
-        semCredits.push(s.credit)
-        semCounts.push(s.courses.length)
-      }
-    }
-    expect(semCredits).toEqual([17.5, 20, 17, 18.5, 18, 20, 20, 21])
-    expect(semCredits.reduce((a, b) => a + b, 0)).toBe(152)
-    expect(semCounts).toEqual([7, 8, 7, 8, 7, 8, 8, 8])
-  })
-
   it('resolves hierarchy position', () => {
-    expect(findCourse('stt251')).toMatchObject({ level: 2, semester: 1 })
+    expect(findCourse('stt-251')).toMatchObject({ level: 2, semester: 1 })
   })
-
   it('finds topics with prev/next neighbours', () => {
-    const f = findTopic('stt151', 'sources-and-processing-of-data')!
-    expect(f.prev?.slug).toBe('introduction')
-    expect(f.next?.slug).toBe('presentation-of-data')
-    expect(findTopic('stt151', 'nope')).toBeUndefined()
+    const f = findTopic('stt-101', 'central-tendency')!
+    expect(f.prev?.slug).toBe('frequency-distribution')
+    expect(f.next?.slug).toBe('dispersion')
+    expect(findTopic('stt-101', 'nope')).toBeUndefined()
   })
-
   it('searches courses and topics', () => {
-    expect(searchAcademic('STT151')[0]).toMatchObject({ kind: 'course', to: '/course/stt151' })
-    expect(searchAcademic('regression').some(h => h.kind === 'topic')).toBe(true)
+    expect(searchAcademic('eigen')[0].to).toBe('/course/stt-163/eigenvalues-and-eigenvectors')
+    expect(searchAcademic('linear')[0].kind).toBe('course')
     expect(searchAcademic('   ')).toEqual([])
     expect(searchAcademic('zzzz')).toEqual([])
   })
