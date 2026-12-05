@@ -1,4 +1,4 @@
-# Visual Learning Hub
+# Visual Learning Hub 
 
 A static-first academic learning website starter built with React, TypeScript and Vite.
 
