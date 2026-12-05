@@ -1,16 +1,16 @@
-# Visual Learning Hub 
+# Study Sphere
 
-A static-first academic learning website starter built with React, TypeScript and Vite.
+A personal visual academic library for statistics and mathematics, built as a static site with React 18, TypeScript, Vite 6, React Router (`HashRouter`), and plain CSS.
 
-## Features in this starter
+## Features
 
-- Responsive navigation bar
-- Academic Library: semester → course → topic
-- Sample Statistics courses and topics
+- Interactive standard normal distribution demo on the home page
+- Academic Library organized by level, semester, course, and topic
+- Header search across courses and topics with keyboard navigation
 - Learning Roadmaps
-- Personal notes saved in the current browser using localStorage
-- PDF Library: add Google Drive share links and open them
-- No backend, account system or database server
+- Personal notes saved in `localStorage`
+- PDF Library for organizing Google Drive links in `localStorage`
+- Installable web app (PWA) with offline app-shell caching
 
 ## Run locally
 
@@ -21,49 +21,75 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Open the local URL printed by Vite. Note that the service worker is intentionally disabled in `npm run dev` so development is never affected by stale caches.
 
-## Build
+## Build, test, and preview
 
 ```bash
+npm test
 npm run build
 npm run preview
 ```
 
-The production files are generated in `dist/`.
+Production output is generated in `dist/` with Vite `base: '/Study-Sphere/'`.
 
-## Deploy
+## Install as app (PWA) & offline caching
 
-This project uses `HashRouter`, so client-side pages work on static hosting without server rewrite rules.
+Study Sphere uses a native Web App Manifest (`public/manifest.webmanifest`) and a custom service worker (`public/sw.js`) with no third-party PWA plugins:
 
-For Cloudflare Pages:
-- Connect this repository.
-- Build command: `npm run build`
-- Build output directory: `dist`
+- **Early prompt capture**: `index.html` captures `beforeinstallprompt` and `appinstalled` before React mounts so install availability is never missed.
+- **Entry points & URL flag**: Use the **Install app** button in the header (or mobile menu), or append `?install` before the `#` hash (for example `/Study-Sphere/?install#/library`) to open the install bar once on load.
+- **Caching strategy**: `public/sw.js` precaches the app shell (`./`, `index.html`, manifest, and icons) on install and uses a **network-first with cache fallback** strategy for same-origin `GET` requests (ignoring Google Fonts and Google Drive). Offline page navigations fall back to the cached start page.
+- **Bumping the cache version**: Update `const CACHE = 'study-sphere-v1'` in `public/sw.js` (e.g. to `'study-sphere-v2'`) on new releases so old caches are deleted on activation.
+- **Testing installability locally**: Run `npm run build && npm run preview` and open `http://localhost:4173/Study-Sphere/` in Chrome (`localhost` is treated as a secure context, and production mode enables service worker registration).
+- **Deployment requirement**: Service workers and browser installability require HTTPS. GitHub Pages provides HTTPS automatically for `.github.io` and custom domains.
 
-For GitHub Pages or GitLab Pages, use the generated `dist/` directory with the platform's static deployment workflow. Configure the Vite `base` value in `vite.config.ts` if deploying under a repository subpath.
+## Project structure
 
-## Add or edit academic content
-
-Edit `src/data.ts`:
-- `courses` contains semesters, courses and topic summaries.
-- `roadmaps` contains learning paths.
-- `pdfs` can contain predefined PDF entries.
-
-The topic detail page currently contains a placeholder area. Add the actual explanations, equations, graphs and interactive visualizations as you prepare each topic.
-
-## Google Drive PDFs
-
-1. Upload a PDF to Google Drive.
-2. Set sharing to `Anyone with the link` → `Viewer` if you want the file accessible to everyone who can access the website.
-3. Copy the share URL and add it in the PDF Library.
-
-The current starter opens the Google Drive link in a new tab. An embedded preview / custom PDF.js viewer can be added later.
+```text
+public/
+  apple-touch-icon.png
+  favicon.svg
+  icon-192.png
+  icon-512.png
+  icon-maskable-512.png
+  manifest.webmanifest
+  sw.js
+src/
+  __tests__/
+    data.test.ts
+  components/
+    Bits.tsx
+    InstallToast.tsx
+    Layout.tsx
+    NormalDemo.tsx
+    SearchBox.tsx
+  data/
+    academic.ts
+    index.ts
+    pdfs.ts
+    roadmaps.ts
+    types.ts
+  lib/
+    install.ts
+    normal.ts
+    storage.ts
+  pages/
+    About.tsx
+    CoursePage.tsx
+    Home.tsx
+    Library.tsx
+    NotFound.tsx
+    Notes.tsx
+    Pdfs.tsx
+    Roadmaps.tsx
+    TopicPage.tsx
+  App.tsx
+  main.tsx
+  styles.css
+  vite-env.d.ts
+```
 
 ## Notes and privacy
 
-Notes are saved in localStorage in the browser. They do not sync between devices and may be lost if browser site data is cleared. This starter has no authentication or cloud backup.
-
-## Important
-
-This is a starter implementation, not a completed academic content library. The sample course list is illustrative; verify it against your official syllabus before publishing.
+Personal notes and PDF links are stored only in this browser's `localStorage`. They do not sync between devices and are removed if site data is cleared.

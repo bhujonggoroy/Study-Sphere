@@ -1,0 +1,31 @@
+{
+  "id": "/Study-Sphere/",
+  "name": "Study Sphere",
+  "short_name": "Study Sphere",
+  "description": "A personal visual academic library for statistics and mathematics.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#14213d",
+  "background_color": "#f4f6f8",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
