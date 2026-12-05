@@ -1,5 +1,5 @@
-import { NavLink, useParams } from 'react-router-dom'
-import { findTopic, semesterLabel, topicPath } from '../data'
+import { useParams } from 'react-router-dom'
+import { findTopic, semesterLabel } from '../data'
 import { Breadcrumbs, STATUS_LABEL } from '../components/Bits'
 import { NotFound } from './NotFound'
 
@@ -7,7 +7,7 @@ export function TopicPage() {
   const { courseId = '', topicSlug = '' } = useParams()
   const found = findTopic(courseId, topicSlug)
   if (!found) return <NotFound what="topic" />
-  const { course, topic, prev, next } = found
+  const { course, topic } = found
   return (
     <div className="page narrow">
       <Breadcrumbs trail={[
@@ -28,11 +28,6 @@ export function TopicPage() {
           <p>Explanations, derivations, interactive graphs and practice problems are added in the next phase. Only the title and summary exist today.</p>
         </div>
       )}
-
-      <nav className="pager" aria-label="Topics in this course">
-        {prev ? <NavLink to={topicPath(course.id, prev.slug)}><small>Previous</small><b>{prev.title}</b></NavLink> : <span />}
-        {next ? <NavLink className="next" to={topicPath(course.id, next.slug)}><small>Next</small><b>{next.title}</b></NavLink> : <span />}
-      </nav>
     </div>
   )
 }
